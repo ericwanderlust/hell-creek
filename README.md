@@ -49,7 +49,7 @@ Click **Chs** to switch to Simplified Chinese. Choose **Eng** to return. The sce
 | 4 | Open the hand view and try flexion |
 | . | Pause and advance 1/60 s |
 
-The scene requires WebGL 2 and DecompressionStream. The field notes include a stride player, a four-layer anatomical comparison, a lighting slider and the research behind the work. Both are available in English and Chinese.
+The live scene requires WebGL 2. Native gzip decompression is preferred; a bundled inflate-only fallback handles browsers without DecompressionStream. If the live scene cannot start, the field notes remain available. The field notes include a stride player, a four-layer anatomical comparison, a lighting slider and the research behind the work. Both are available in English and Chinese.
 
 ## Limits
 
