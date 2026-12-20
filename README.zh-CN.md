@@ -1,8 +1,20 @@
-# 地狱溪的清晨
+# 地狱溪的清晨 · Dawn at Hell Creek
 
-[进入场景](./index.html?lang=zh) · [复原手记](./field-notes.html?lang=zh) · [Eng](./README.md)
+用 Three.js 做的霸王龙交互复原。从浅滩上的一步，看进鳞皮、肌肉和趾尖是怎样一起动的。
 
-约 6600 万年前，一头成年霸王龙正走过浅滩。轻点它面前的水，留意眼睛和颈部转向的先后。按 **B** 跟随脚步，看看哪根脚趾最后离开河床。
+**打开网页，直接交互：** [简体中文](https://ericwanderlust.github.io/hell-creek/?lang=zh) · [English](https://ericwanderlust.github.io/hell-creek/?lang=en) · [魔搭 ModelScope（中国大陆入口）](https://modelscope.cn/studios/ericwanderlust/hell-creek)
+
+**观看 V4.8 演示（25 秒，1080p60）：** [中文 MP4](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Chs.mp4) · [English MP4](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Eng.mp4)
+
+[![点击封面打开 V4.8 中文演示视频](./cover.jpg)](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Chs.mp4)
+
+[复原手记](https://ericwanderlust.github.io/hell-creek/field-notes.html?lang=zh) · [V4.8 下载与离线 HTML](https://github.com/ericwanderlust/hell-creek/releases/tag/v4.8) · [English README](./README.md)
+
+## 打开后先试这三下
+
+- 点一下霸王龙面前的水，看它怎样先转眼睛，再转头。
+- 暂停步态，分别试试[张口](https://ericwanderlust.github.io/hell-creek/?lang=zh#jaw)、[转头](https://ericwanderlust.github.io/hell-creek/?lang=zh#neck)和[前爪屈指](https://ericwanderlust.github.io/hell-creek/?lang=zh#flexor)。
+- 打开 [V4.8 小腿特写](https://ericwanderlust.github.io/hell-creek/?lang=zh#calf)，慢放一步，沿着踝后的两条肌腱找到第三趾。
 
 ## 这一步从哪里来
 
