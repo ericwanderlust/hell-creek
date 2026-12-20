@@ -4,10 +4,6 @@ A fossil-informed, interactive T. rex reconstruction in Three.js. Follow a step 
 
 **Open the live demo:** [English](https://ericwanderlust.github.io/hell-creek/?lang=en) · [简体中文](https://ericwanderlust.github.io/hell-creek/?lang=zh) · [ModelScope / 中国大陆入口](https://modelscope.cn/studios/ericwanderlust/hell-creek)
 
-**[Try the ford preview](https://ericwanderlust.github.io/hell-creek/ford-preview/?lang=en)** · [Two 8-second clips](https://github.com/ericwanderlust/hell-creek/releases/tag/v4.8-ford.1) · [Source diff](./ford-preview/ford.patch)
-
-Watch the toes at quarter speed. The short waves, drifting silt and droplets are an interpretation of shallow-water contact.
-
 **Watch the V4.8 demo (25 s, 1080p60):** [English MP4](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Eng.mp4) · [中文 MP4](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Chs.mp4)
 
 [![Dawn at Hell Creek: click the image to open the English V4.8 video](./cover.jpg)](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Eng.mp4)
