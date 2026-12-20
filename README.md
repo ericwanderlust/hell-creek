@@ -1,8 +1,20 @@
 # Dawn at Hell Creek
 
-[Enter the scene](./index.html?lang=en) · [Field notes](./field-notes.html?lang=en) · [Chs](./README.zh-CN.md)
+A fossil-informed, interactive T. rex reconstruction in Three.js. Follow a step from the ripples on the water to the tendons beneath the skin.
 
-An adult *Tyrannosaurus rex* crosses a shallow channel. Tap the water in front of it. Watch the eye move before the neck follows. Then press **B** and watch the last toe lift off the riverbed.
+**Open the live demo:** [English](https://ericwanderlust.github.io/hell-creek/?lang=en) · [简体中文](https://ericwanderlust.github.io/hell-creek/?lang=zh) · [ModelScope / 中国大陆入口](https://modelscope.cn/studios/ericwanderlust/hell-creek)
+
+**Watch the V4.8 demo (25 s, 1080p60):** [English MP4](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Eng.mp4) · [中文 MP4](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Chs.mp4)
+
+[![Dawn at Hell Creek: click the image to open the English V4.8 video](./cover.jpg)](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Eng.mp4)
+
+[Field notes](https://ericwanderlust.github.io/hell-creek/field-notes.html?lang=en) · [V4.8 release and offline HTML](https://github.com/ericwanderlust/hell-creek/releases/tag/v4.8) · [中文 README](./README.zh-CN.md)
+
+## Try this first
+
+- Tap the water in front of the T. rex. Watch the eye turn before the neck follows.
+- Pause the gait and try the [jaw](https://ericwanderlust.github.io/hell-creek/?lang=en#jaw), [head turn](https://ericwanderlust.github.io/hell-creek/?lang=en#neck) and [forelimb flexion](https://ericwanderlust.github.io/hell-creek/?lang=en#flexor) independently.
+- Open the [V4.8 calf study](https://ericwanderlust.github.io/hell-creek/?lang=en#calf), slow the step and follow the two tendon paths past the ankle.
 
 ## Why this stride?
 
