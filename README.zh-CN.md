@@ -16,6 +16,15 @@
 - 暂停步态，分别试试[张口](https://ericwanderlust.github.io/hell-creek/?lang=zh#jaw)、[转头](https://ericwanderlust.github.io/hell-creek/?lang=zh#neck)和[前爪屈指](https://ericwanderlust.github.io/hell-creek/?lang=zh#flexor)。
 - 打开 [V4.8 小腿特写](https://ericwanderlust.github.io/hell-creek/?lang=zh#calf)，慢放一步，沿着踝后的两条肌腱找到第三趾。
 
+## 致谢：这只霸王龙背后的研究者
+
+谢谢这些古生物学和生物力学研究者。他们公开的标本数据、化石记录和解剖研究，让我们知道哪些细节有依据，哪些只能推测。网页里霸王龙的动作是我们的复原演绎，未经过这些研究者审定。
+
+- **Peter Falkingham 及其合作者**记录的[地狱溪足迹](https://researchonline.ljmu.ac.uk/id/eprint/29394/)，给了我们设计行走步幅的参考。
+- **John R. Hutchinson 及其合作者**的[成年标本量测](https://doi.org/10.1371/journal.pone.0026037)帮助我们确定骨架比例。**William Sellers 和 Stu Pond** 分享的[骨骼网格](https://doi.org/10.6084/m9.figshare.2008977)是我们改建复合骨架的起点。
+- **Matthew T. Carrano 和 John R. Hutchinson** 的[后肢肌肉复原](https://doi.org/10.1002/jmor.10018)帮助我们确定腿部肌肉和附着位置；颌肌参考了 **Casey M. Holliday** 的[研究](https://doi.org/10.1002/ar.20982)，颈肌参考了 **Eric Snively 和 Anthony P. Russell** 的[研究](https://doi.org/10.1002/ar.20563)。
+- **Phil R. Bell 及其合作者**研究的[皮肤化石印痕](https://doi.org/10.1098/rsbl.2017.0092)为鳞皮设计提供了依据；全身鳞片的分布和颜色是我们的补全。
+
 ## 这一步从哪里来
 
 我们从标本量测、肌肉复原和[地狱溪组的足迹研究](https://doi.org/10.1080/02724634.2026.2706201)入手。这段足迹很可能由成年霸王龙留下，同一只脚的两次落点相距约 4 米。演示中我们把这个距离设为 3.79 米，步行约 5.7 公里/时。变高度倒摆近似身体越过支撑脚的过程，脚趾先破水，再踩实河床。水花和脚印各有自己的时刻。
