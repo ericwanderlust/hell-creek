@@ -16,6 +16,15 @@ A fossil-informed, interactive T. rex reconstruction in Three.js. Follow a step 
 - Pause the gait and try the [jaw](https://ericwanderlust.github.io/hell-creek/?lang=en#jaw), [head turn](https://ericwanderlust.github.io/hell-creek/?lang=en#neck) and [forelimb flexion](https://ericwanderlust.github.io/hell-creek/?lang=en#flexor) independently.
 - Open the [V4.8 calf study](https://ericwanderlust.github.io/hell-creek/?lang=en#calf), slow the step and follow the two tendon paths past the ankle.
 
+## From fossil evidence to the browser
+
+1. **Collect the evidence.** Start with [adult specimen measurements](https://doi.org/10.1371/journal.pone.0026037), [published skeletal meshes](https://doi.org/10.6084/m9.figshare.2008977) and the [Hell Creek trackway](https://researchonline.ljmu.ac.uk/id/eprint/29394/). Use comparative anatomy to locate muscle attachments and [fossil skin impressions](https://doi.org/10.1098/rsbl.2017.0092) to guide the surface. The skeleton is a composite, not a scan of one intact animal.
+2. **Build anatomy that can move.** Scale and align the bones, rearticulate the joints, then lay out the muscle and tendon paths. In Three.js, 104 rig controls and 51 deformation channels drive the model. The jaw, head and forelimb can move separately even with the gait paused.
+3. **Turn a trackway into a step.** Use the footprint spacing as a starting point. Choose a 3.79 m stride for the walk, animate the body passing over the supporting foot, then stage the splash and the toe push-off. For the skin, use deforming scale geometry close up and shader detail farther away. We used GPT‑6.3 Astra in Codex to iterate from natural-language briefs, inspect rendered motion and revise.
+4. **Check the animation against itself.** Sample the middle toes at 1,000 Hz and use an independent Rust program to reconstruct footfalls from position and time. Check that the outer calf muscle and deep toe flexor remain separate across 477 sampled poses. These checks describe the digital model. They do not establish the real animal’s gait, muscle forces or speed.
+
+The sections below explain the stride and implementation in more detail. The [interactive field notes](https://ericwanderlust.github.io/hell-creek/field-notes.html?lang=en) let you compare the gait frames and anatomical layers yourself.
+
 ## The researchers behind the reconstruction
 
 A shout-out to the palaeontologists and biomechanists whose published work made this project possible. They gave us measurements and anatomical evidence to work from. What you see moving in the browser is our interpretation, not a result they reviewed or endorsed.
