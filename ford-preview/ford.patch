@@ -1,0 +1,320 @@
+--- a/main.js
++++ b/main.js
+@@ -196,6 +196,7 @@
+ resize();soundSync();
+ requestAnimationFrame(()=>{
+   animate(0,true);
++  if(!location.hash) $('feet').click();
+   document.body.classList.add('ready');
+   setTimeout(()=>$('gate').remove(),920);
+   setTimeout(()=>$('hint').classList.add('fade'),7800);
+--- a/river.js
++++ b/river.js
+@@ -1,7 +1,8 @@
+ import * as T from 'three';
+ import {V,random,PI,TAU,cos,sin,gravity,cadence,stride} from './anatomy.js';
++import {digits,toe,toePoint} from './legs.js';
+ import {cameraPass} from './cinema.js';
+-import {riverbed,trackway} from './trackway.js';
++import {riverbed,trackway,printCount} from './trackway.js';
+ import {floodplain} from './floodplain.js';
+ import {gravel,sandbar} from './shoal.js';
+ import {waterLevel,crossing,impactSheet} from './splash.js';
+@@ -13,6 +14,7 @@
+   }`;
+ const footWaves=6,birdWaves=4,waveCount=footWaves+1+birdWaves;
+ const disturbances=`
++  uniform vec4 tips[6];
+   uniform vec4 feet[2],waves[${waveCount}];
+   uniform float distanceRun;
+   vec3 disturbance(vec2 p,float drift){
+@@ -36,9 +38,28 @@
+       float envelope=exp(-crest*crest*(7.4+3.*age)-age*(1.16+.63*push))
+         *smoothstep(0.,.072,age)*(1.-smoothstep(1.64,2.66,age))*(1.1+.76*tap-.33*push);
+       envelope*=mix(1.+.42*pace,.513*exp(-1.273*age),launch);
++      if(tap<.5){
++        envelope*=.62;
++        float crest2=d-.076-age*.66;
++        float front=exp(-134.*crest2*crest2-age*4.3)*smoothstep(0.,.035,age);
++        envelope+=front*.74;
++        // A converging ripple closes over a vacated toe.
++        float refill=d-.244+.72*age;
++        slope-=delta/max(.03,d)*exp(-355.*refill*refill)*push*(1.-smoothstep(.21,.39,age))*.81;
++      }
+       lift+=(sin(wave)+.39*sin(wave*1.7))*envelope;
+       slope+=delta/max(.16,d)*(cos(wave)+.49*cos(wave*1.7))*envelope;
+     }
++    // Water displaced locally by the three moving pads.
++    for(int j=0;j<6;j++){
++      vec2 v=p-tips[j].xy;
++      float r=length(v);
++      if(r>.31)continue;
++      float q=r-.098-.012*drift;
++      float ridge=exp(-470.*q*q)*tips[j].z;
++      slope+=v/max(.025,r)*ridge*(q*26.+.58);
++      lift+=ridge*.62;
++    }
+     return vec3(slope,lift);
+   }`;
+ const waterVertex=`
+@@ -74,7 +95,7 @@
+         +.12*noise(q*vec2(27.,73.)+time*.724);
+     float criss=noise(vec2(q.y*5.6+q.x*2.1,q.x*12.8+time*.347))+.41*noise(q*23.-time*.59);
+     vec3 wave=disturbance(p,n-.735);
+-    float shade=0.,rim=0.,splash=0.;
++    float shade=0.,rim=0.,splash=0.,wash=0.;
+     for(int i=0;i<2;i++){
+       vec2 d=world.xz-feet[i].xy;
+       float sdf=footprint(d);
+@@ -86,14 +107,22 @@
+       splash+=exp(-322.*edge*edge)*strength;
+       wave.xy+=normalize(d+vec2(.001))*exp(-491.*edge*edge)*strength*.66;
+     }
++    // Sediment starts at bed contact, in stationary river coordinates.
+     float cloud=0.;
+-    for(int i=0;i<${footWaves};i++){
+-      float age=time-waves[i].z;
+-      if(age<.0||age>5.33)continue;
+-      vec2 delta=p-waves[i].xy+vec2(age*.079,.0);
+-      float spread=age*.173+.306;
+-      float density=exp(-dot(delta,delta)/(spread*spread)-age*.439);
+-      cloud+=density*(.25+noise(12.*delta+criss*.26))*mix(.472,1.,step(.0,waves[i].w));
++    for(int i=0;i<${printCount};i++){
++      float age=time-prints[i].z;
++      if(age<.065||age>3.2)continue;
++      vec2 v=p-prints[i].xy+vec2(.116*age,-.029*age);
++      if(dot(v,v)>2.25)continue;
++      // The first swell follows the three-toed outline, not the splash centre.
++      float edgeDistance=footprint(v);
++      float ridge=edgeDistance-.035-.54*(age-.065)+.024*(criss-.7);
++      wash+=exp(-255.*ridge*ridge-3.7*(age-.065))*smoothstep(.065,.123,age);
++      float eddy=noise(8.*v+vec2(0.,age*.41));
++      float edge=edgeDistance-.074*(eddy-.5);
++      float diffuse=.116+.173*age;
++      float dust=exp(-pow(max(edge,0.)/diffuse,2.)-.76*age);
++      cloud+=dust*smoothstep(.065,.24,age)*(1.-smoothstep(2.,3.2,age))*(.68+.77*eddy);
+     }
+     vec2 ripple=vec2(criss-.704,n-.75)*(.77+gust*.68)+wave.xy;
+     float motion=length(ripple);
+@@ -117,13 +146,14 @@
+     float heelShadow=dot(stamp.ba,vec2(-.36,-.805));
+     soil*=clamp(1.-.786*stamp.r+.746*stamp.g+.56*heelShadow,.081,1.85);
+     vec3 scatter=mix(vec3(.009,.033,.032),soil,shallows);
+-    scatter=mix(scatter,vec3(.126,.092,.05)*(.52+.48*current),trail*(1.-.58*stamp.r));
++    scatter=mix(scatter,vec3(.204,.135,.068)*(.62+.5*current),trail*(1.-.58*stamp.r));
+     float cosine=clamp(a+dot(ray.xz,ripple)*.024*fall,.01,1.);
+     float fresnel=.048+.913*pow(1.-cosine,4.87);
+     vec3 sky=reflection*vec3(.446,.558,.621);
+     sky=sky/(1.+sky*.442);
+     float wetPrint=clamp(stamp.r+stamp.g,0.,1.)*smoothstep(.21,.707,a);
+     vec3 col=mix(scatter,sky,(.263+.649*fresnel)*(1.-.52*trail)*(1.-.763*wetPrint));
++    col=mix(col,vec3(.194,.127,.071)*(.55+current),.32*trail*(1.-wetPrint));
+     float slope=dot(wave.xy,vec2(.612,.791));
+     col*=1.-.28*clamp(-slope,0.,1.);
+     float glitter=smoothstep(.477,1.351,n);
+@@ -140,6 +170,7 @@
+     float shadow=exp(-dot(world.xz*vec2(.326,.675),world.xz*vec2(.326,.675)));
+     col*=1.-.494*shadow;
+     col*=1.-.897*min(1.,shade);
++    col+=wash*vec3(.31,.37,.34)*(.16+.81*smoothstep(.38,.88,bubble))*(.44+.56*glitter);
+     col+=vec3(.237,.279,.23)*rim*glitter;
+     col=mix(horizon(ray),col,fall*smoothstep(.0,.047,a));
+     gl_FragColor=vec4(col,1.);
+@@ -150,6 +181,10 @@
+   skyDome(scene,time);
+   const develop=cameraPass(renderer,hdr);
+   const target=new T.WebGLRenderTarget(800,450,{type:hdr?T.HalfFloatType:T.UnsignedByteType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
++  const tips=Array.from({length:6},()=>new T.Vector4());
++  const toePads=[-1,1].flatMap(side=>digits.map(d=>({
++    rest:V(...toePoint(d,side,d.length*.82,.009)),bone:toe(d,side)+'end',world:V()
++  })));
+   const feet=[new T.Vector4(),new T.Vector4()], waves=Array.from({length:waveCount},()=>new T.Vector4(0,0,-100,0));
+   const sheet=new T.PlaneGeometry(160,160,226,148);
+   // Concentrate the actual wave geometry around the footfalls.
+@@ -159,7 +194,7 @@
+   }
+   for(let i=0;i<p.count;i++)p.setXY(i,spacing(p.getX(i)),spacing(p.getY(i)));
+   const water=new T.Mesh(sheet,new T.ShaderMaterial({
+-    vertexShader:waterVertex,fragmentShader:waterShader,uniforms:{...tracks.uniforms,time,distanceRun,res,substrate:{value:gravel()},mirror:{value:target.texture},feet:{value:feet},waves:{value:waves}}
++    vertexShader:waterVertex,fragmentShader:waterShader,uniforms:{...tracks.uniforms,time,distanceRun,res,substrate:{value:gravel()},mirror:{value:target.texture},tips:{value:tips},feet:{value:feet},waves:{value:waves}}
+   }));
+   water.rotation.x=-PI/2;water.position.y=waterLevel;
+   floodplain(scene,distanceRun,time);
+@@ -172,6 +207,13 @@
+     let entry;
+     for(let i=0;i<2;i++){
+       const {pos,up,phase,load,run=0,sprint=0,hz=cadence}=legs[i];
++      const side=legs[i].s;
++      for(let j=0;j<3;j++){
++        const k=3*Number(side>0)+j,tip=tips[k],pad=toePads[k];
++        const v=pad.world.copy(pad.rest).applyMatrix4(rig.get(pad.bone));
++        const depth=T.MathUtils.smoothstep(waterLevel-v.y,-.012,.038);
++        tip.set(v.x+travel,v.z,depth*(.32+.68*(1-load)),v.y);
++      }
+       const strength=.5*run+.193*sprint;
+       feet[i].set(pos.x,pos.z,Math.exp(-up*10.7),load);
+       if(first||phase<prev[i].phase){
+@@ -186,12 +228,12 @@
+         const {x,z,lag,exit}=event;
+         if(!exit)entry=event;
+         onCrossing(legs[i],exit);
+-        waves[cursor++%footWaves].set(x+(exit?.247:.166),z,t-lag,exit?-1-strength:strength);
++        waves[cursor++%footWaves].set(x+(exit?.196:.161),z,t-lag,exit?-1-strength:strength);
+       }
+       prev[i].phase=phase;prev[i].up=up;prev[i].worldX=pos.x+travel;
+     }
+     previousTime=t;first=false;
+-    drawSheet(entry,t);splash(waves,t,travel);
++    drawSheet(entry,t);splash(waves,t,travel,tips);
+     renderer.getDrawingBufferSize(res.value);
+     target.setSize(Math.ceil(res.value.x*.5),Math.ceil(res.value.y*.5));
+     camera.updateMatrixWorld();
+@@ -227,24 +269,51 @@
+     return {x:cos(a)*spread,z:sin(a)*spread,y:.47+rand()*1.71,
+       delay:rand()*.105,size:.002+.0053*rand()**2};
+   });
+-  return (waves,time,travel)=>{
++  // Four detachments per toe. Once free, a drop stays in the river frame.
++  const drips=Array.from({length:24},()=>({start:-10,p:V(),v:V(),last:0}));
++  function shed(tips,time,travel){
+     let n=0;
++    for(let k=0;k<drips.length;k++){
++      const tip=tips[k>>2],d=drips[k],j=k%4;
++      const height=tip.w-waterLevel,threshold=.025+.039*j;
++      if(d.last<=threshold&&height>threshold&&d.last>-.08&&time>.2){
++        d.start=time;
++        d.p.set(tip.x-.043+.012*j,tip.w,tip.y+.026*sin(13*k));
++        d.v.set(.33+.23*j,.10+.032*j,.078*cos(7*k));
++      }
++      d.last=height;
++      const a=time-d.start;
++      if(a<0||a>.29)continue;
++      position.copy(d.p).addScaledVector(d.v,a);
++      position.x-=travel;position.y-=.5*gravity*a*a;
++      if(position.y<waterLevel)continue;
++      motion.copy(d.v);motion.y-=gravity*a;
++      const r=.005+.002*cos(21*k);
++      size.set(r,r*(1.6+motion.length()),r);
++      q.setFromUnitVectors(up,motion.normalize());
++      droplets.setMatrixAt(n++,matrix.compose(position,q,size));
++    }
++    return n;
++  }
++  return (waves,time,travel,tips)=>{
++    let n=shed(tips,time,travel);
+     for(const wave of waves){
+       const age=time-wave.z;
+       if(age<0||age>.65)continue;
+       const release=wave.w<0,tap=wave.w>.75,launch=wave.w>1;
+-      const pace=tap?0:2*Math.abs(wave.w+(release?1:0));
+-      const width=tap?.012:release?.107:.259;
++      if(release)continue;
++      const pace=tap?0:2*Math.abs(wave.w);
++      const width=tap?.012:.18;
+       for(let k=0;k<drops.length;k++){
+-        if((release&&k%2)||(launch&&k%8)||(tap&&k%3))continue;
+-        const v=drops[k],a=age-v.delay,toss=v.y*(release?.672:launch?.537:tap?.725:.967)*(1+.321*pace);
++        if(k%3||(launch&&k%8))continue;
++        const v=drops[k],a=age-v.delay,toss=v.y*(launch?.537:tap?.725:.52)*(1+.321*pace);
+         if(a<0)continue;
+         const h=toss*a-.5*gravity*a*a;
+         if(h<0)continue;
+         const jet=.5+.5*cos(wave.x*1.48+k*.268);
+-        const vx=release?v.x*.65-.09-.286*pace:v.x*(1+.29*pace)+(.38+.55*jet)*pace;
+-        const vz=v.z*(release?.53:1+(.132+.272*jet)*pace);
+-        const r=v.size*(release?.76:launch?.619:1+.137*pace);
++        const vx=v.x*(1+.29*pace)+(.38+.55*jet)*pace;
++        const vz=v.z*(1+(.132+.272*jet)*pace);
++        const r=v.size*(launch?.619:1+.137*pace);
+         motion.set(vx,toss-gravity*a,vz);
+         size.set(r,r*(.91+.63*motion.length()),r);
+         q.setFromUnitVectors(up,motion.normalize());
+--- a/sound.js
++++ b/sound.js
+@@ -86,7 +86,7 @@
+   // when the listener asks, leaving footsteps and ambience self-contained.
+   async function loadScore(){
+     if(encoded)return decode(encoded);
+-    const file=await fetch('./ford.m4a');
++    const file=await fetch('../ford.m4a');
+     if(!file.ok)throw Error('Music unavailable');
+     return ctx.decodeAudioData(await file.arrayBuffer());
+   }
+@@ -174,24 +174,27 @@
+     const level=proximity(distance)*(.904+.187*rng())*(1+.09*run);
+     if(!water){splash(.374*level,0,side);return}
+     nextTake=(nextTake+1+Math.floor((steps-1)*rng()))%steps;
+-    sample(length*nextTake,length,.568+.18*rng()+.093*run,.539*level,0,side);
++    sample(length*nextTake,length,.815+.17*rng()+.093*run,.399*level,0,side);
+   }
+   function step(distance,side,run=0){
+     if(mode==='off')return;
+     const pitch=.86+.22*rng()+.064*run,level=proximity(distance)*(.904+.187*rng())*(1+.09*run);
++    // A short, damped bed transient distinct from the waterline slap.
++    voice('sine',104*pitch,46,.235,.177*level,.006,.019,.048,1,side);
++    voice('noise',415,127,.251,.31*level,.014,.028,.078,.96,side);
+     voice('noise',144*pitch,61,.712,.39*level,0,.037,.084,.613,side);
+     voice('noise',247,89,.529,.211*level,.026,.031,.093,.703,side);
+     voice('sine',58*pitch,36,.699,.103*level,.021,.047,.125);
+     voice('noise',104,41,1.09-.335*run,.277*level,.107,.073,.246);
+-    sample(swell,drop-swell,.896+.27*rng(),.189*level,.042+rng()*.066,side*.78);
++    sample(swell,drop-swell,.896+.27*rng(),.134*level,.042+rng()*.066,side*.78);
+   }
+   function lift(distance,side,run=0){
+     if(mode==='off'||!water)return;
+     const level=proximity(distance)*(.078+.057*rng()+.046*run);
+     sample(length*Math.floor(steps*rng()),length,.874+.218*rng(),level,0,side);
+-    for(let j=0;j<5;j++){
++    for(let j=0;j<3;j++){
+       const u=rng(),hz=392+rng()*956;
+-      voice('sine',hz,hz*1.54,.062+.085*rng(),.074*level*(1.-u*.71),.023+u*.264,.004,0,1,side);
++      voice('sine',hz,hz*1.54,.062+.085*rng(),.074*level*(1.-u*.71),.075+u*.174,.004,0,1,side);
+     }
+   }
+   function flight(){
+--- a/splash.js
++++ b/splash.js
+@@ -78,11 +78,11 @@
+         float crest=.657*ripple+.201+.21*cos(8.*n.y+3.*centre.z);
+         float gust=sin(n.y*21.-9.*n.x+1.78*centre.z);
+         age=max(0.,time-centre.z-.026*(1.-front)-.017*ripple);
+-        float launch=(.284+down*.899)*(.506+front*.589)*(.582+.606*crest);
++        float launch=(.265+down*.64)*(.506+front*.589)*(.582+.606*crest);
+         height=age*(launch-${(.5*gravity).toFixed(6)}*age);
+         float h=f*max(0.,height)-.014*(1.-f);
+-        vec2 radius=vec2(.308,.289)+vec2(.037,.042)*(crest+.27*gust);
+-        vec2 spread=n*(.38+.24*front+.31*crest)*(.64+.92*f*f)+vec2(-n.y,n.x)*.09*gust*f;
++        vec2 radius=vec2(.206,.218)+vec2(.037,.042)*(crest+.27*gust);
++        vec2 spread=n*(.31+.19*front+.24*crest)*(.64+.92*f*f)+vec2(-n.y,n.x)*.09*gust*f;
+         spread.x+=speed*(.098+.073*front+.049*f*f);
+         vec2 xz=centre.xy-vec2(distanceRun,0.)+radius*n+age*spread;
+         world=vec3(xz.x,${waterLevel}+h,xz.y);
+@@ -122,7 +122,7 @@
+   scene.add(mesh);
+   return (event,t)=>{
+     if(event){
+-      centre.set(event.x+.051,event.z,t-event.lag,event.side);
++      centre.set(event.x+.109,event.z,t-event.lag,event.side);
+       velocity.set(event.forward,event.vertical);
+     }
+     mesh.visible=velocity.y>.1&&t-centre.z<.302;
+--- a/trackway.js
++++ b/trackway.js
+@@ -65,7 +65,8 @@
+   tex.needsUpdate=true;return tex;
+ }
+ 
+-const count=6;
++export const printCount=6;
++const count=printCount;
+ export function trackway(rex,rig){
+   const marks=Array.from({length:count},()=>new T.Vector4(0,0,-100,0));
+   let next=0;
+@@ -103,6 +104,7 @@
+     v.y*=prints[i].w;
+     vec4 foot=textureLod(sole,v/${span}+.5,falloff);
+     float depth=smoothstep(0.,.235,time-prints[i].z);
++    depth*=1.-.87*smoothstep(1.4,3.32,time-prints[i].z);
+     depth*=1.-smoothstep(5.7,9.49,distanceRun-prints[i].x);
+     result+=vec4(foot.rg,(foot.ba-.502)*vec2(1.,prints[i].w))*depth;
+   }

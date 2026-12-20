@@ -4,6 +4,10 @@
 
 **打开网页，直接交互：** [简体中文](https://ericwanderlust.github.io/hell-creek/?lang=zh) · [English](https://ericwanderlust.github.io/hell-creek/?lang=en) · [魔搭 ModelScope（中国大陆入口）](https://modelscope.cn/studios/ericwanderlust/hell-creek)
 
+**[试玩渡河预览](https://ericwanderlust.github.io/hell-creek/ford-preview/?lang=zh)** · [两段 8 秒对照视频](https://github.com/ericwanderlust/hell-creek/releases/tag/v4.8-ford.1) · [源码差异](./ford-preview/ford.patch)
+
+打开四分之一速慢放，看脚趾入水、踩实和离地。贴趾短浪、浑沙和滴水是对浅水接触的模拟演绎。
+
 **观看 V4.8 演示（25 秒，1080p60）：** [中文 MP4](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Chs.mp4) · [English MP4](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Eng.mp4)
 
 [![点击封面打开 V4.8 中文演示视频](./cover.jpg)](https://github.com/ericwanderlust/hell-creek/releases/download/v4.8/Tyrannosaurus-V4.8-Chs.mp4)
