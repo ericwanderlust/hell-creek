@@ -16,6 +16,15 @@ A fossil-informed, interactive T. rex reconstruction in Three.js. Follow a step 
 - Pause the gait and try the [jaw](https://ericwanderlust.github.io/hell-creek/?lang=en#jaw), [head turn](https://ericwanderlust.github.io/hell-creek/?lang=en#neck) and [forelimb flexion](https://ericwanderlust.github.io/hell-creek/?lang=en#flexor) independently.
 - Open the [V4.8 calf study](https://ericwanderlust.github.io/hell-creek/?lang=en#calf), slow the step and follow the two tendon paths past the ankle.
 
+## The researchers behind the reconstruction
+
+A shout-out to the palaeontologists and biomechanists whose published work made this project possible. They gave us measurements and anatomical evidence to work from. What you see moving in the browser is our interpretation, not a result they reviewed or endorsed.
+
+- **Peter Falkingham and colleagues** [documented the Hell Creek trackway](https://researchonline.ljmu.ac.uk/id/eprint/29394/) that helped us choose the spacing of the walking steps.
+- **John R. Hutchinson and colleagues** [published specimen-based body and limb measurements](https://doi.org/10.1371/journal.pone.0026037) that helped us set the proportions of the composite skeleton. **William Sellers and Stu Pond** [shared the skeletal meshes](https://doi.org/10.6084/m9.figshare.2008977) we adapted.
+- **Matthew T. Carrano and John R. Hutchinson** [reconstructed the hindlimb musculature](https://doi.org/10.1002/jmor.10018). Their work helped us place the leg muscles and their attachments. **Casey M. Holliday** [guided the jaw anatomy](https://doi.org/10.1002/ar.20982), and **Eric Snively and Anthony P. Russell** [informed the neck muscle layout](https://doi.org/10.1002/ar.20563).
+- **Phil R. Bell and colleagues** [described fossil skin impressions](https://doi.org/10.1098/rsbl.2017.0092) that informed our scale treatment. The full-body pattern and colour are our choices.
+
 ## Why this stride?
 
 We began with fossil measurements, muscle reconstructions and a short [trackway from the Hell Creek Formation](https://doi.org/10.1080/02724634.2026.2706201). The likely trackmaker was an adult tyrannosaur. One stride spans roughly four metres. We chose a 3.79 m stride at 5.7 km/h. A variable-height pendulum guides the body over the supporting foot. The foot breaks the surface, then presses a print into the bed. Water and sediment respond at different times.
